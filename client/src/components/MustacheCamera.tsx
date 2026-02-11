@@ -108,8 +108,8 @@ export function MustacheCamera() {
 
         // Center calculation
         const x = upperLip.x * videoWidth - mustacheWidth / 2;
-        // Shift up slightly to sit ON the lip/under nose
-        const y = upperLip.y * videoHeight - mustacheHeight * 0.7; 
+        // Shift down slightly to sit BETWEEN the lip and nose (previously 0.7 which was too high)
+        const y = upperLip.y * videoHeight - mustacheHeight * 0.45; 
 
         // Rotation based on head tilt (angle between mouth corners)
         const dx = (rightMouth.x - leftMouth.x) * videoWidth;

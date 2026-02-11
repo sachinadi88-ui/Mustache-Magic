@@ -58,8 +58,8 @@ export function MustacheCamera() {
             await faceMesh.send({ image: webcamRef.current.video });
           }
         },
-        width: 1280,
-        height: 720,
+        width: 720,
+        height: 1280,
       });
       camera.start();
       setIsCameraReady(true);
@@ -157,16 +157,19 @@ export function MustacheCamera() {
   }, [saveCapture, toast]);
 
   return (
-    <div className="relative w-full max-w-4xl mx-auto overflow-hidden rounded-3xl shadow-2xl border-4 border-primary/20 bg-black aspect-video">
+    <div className="relative w-full max-w-md mx-auto overflow-hidden rounded-3xl shadow-2xl border-4 border-primary/20 bg-black aspect-[9/16]">
       {/* Hidden webcam element - we render to canvas instead */}
       <Webcam
         ref={webcamRef}
         audio={false}
-        width={1280}
-        height={720}
+        width={720}
+        height={1280}
         screenshotFormat="image/jpeg"
         className="hidden"
-        videoConstraints={{ facingMode: "user" }}
+        videoConstraints={{ 
+          facingMode: "user",
+          aspectRatio: 9/16
+        }}
       />
 
       {/* The Canvas where magic happens */}
